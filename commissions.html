@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commissions &amp; Pricing — CALDER &amp; VALE, Mayfair, London</title>
+  <meta name="description" content="Transparent pricing for Full Bespoke (£4,200+) and Made-to-Measure (£2,100+), 10–12 week 3-fitting timeline, and your first 60-minute Savile Row consultation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/calder.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Calder & Vale Home">
+        <span class="brass-pin" aria-hidden="true"></span>
+        <span>CALDER &amp; VALE</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="commissions.html" class="nav-link" aria-current="page">Commissions</a>
+        <a href="cloth-house.html" class="nav-link">Cloth House</a>
+        <a href="atelier.html" class="nav-link">The Atelier</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="saved-btn" data-open-booking data-swatch-count>Saved Cloths (0)</button>
+        <button type="button" class="btn-oxblood" data-open-booking>Book Fitting</button>
+        <button type="button" class="mobile-menu-btn" data-mobile-menu aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div style="display:flex; flex-direction:column; gap:1.25rem;">
+      <a href="index.html" class="t-h2">Home</a>
+      <a href="commissions.html" class="t-h2">Commissions</a>
+      <a href="cloth-house.html" class="t-h2">Cloth House</a>
+      <a href="atelier.html" class="t-h2">The Atelier</a>
+      <button type="button" class="btn-oxblood" data-open-booking style="margin-top:1rem; width:100%;">Book 60-Min Private Fitting</button>
+    </div>
+    <div class="t-mono" style="color:var(--ink-secondary);">14 CLIFFORD STREET · MAYFAIR · LONDON</div>
+  </div>
+
+  <main>
+    <section class="band-chalk">
+      <div class="container">
+        <span class="t-eyebrow">TRANSPARENT PRICING &amp; PROCESS</span>
+        <h1 class="t-display" style="margin-top:0.5rem;">Commissions &amp; <em>Pricing</em></h1>
+        <p class="t-lead" style="margin-top:1rem; margin-bottom:2.75rem;">
+          All prices below include UK VAT (20% deducted automatically for overseas clients shipping outside the UK) and 24 months of complimentary minor alterations.
+        </p>
+
+        <div id="comparison" style="overflow-x:auto;">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col" style="width:28%;">Specification</th>
+                <th scope="col" style="width:36%;">Full Bespoke (Individual Pattern)</th>
+                <th scope="col" style="width:36%;">Made-to-Measure (House Block)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Two-Piece Suit</th>
+                <td class="t-mono" style="color:var(--oxblood); font-weight:500;">From £4,200</td>
+                <td class="t-mono" style="color:var(--ink-primary); font-weight:500;">From £2,100</td>
+              </tr>
+              <tr>
+                <th scope="row">Three-Piece Suit</th>
+                <td class="t-mono">From £4,950</td>
+                <td class="t-mono">From £2,550</td>
+              </tr>
+              <tr>
+                <th scope="row">Single-Breasted Overcoat</th>
+                <td class="t-mono">From £4,800</td>
+                <td class="t-mono">From £2,400</td>
+              </tr>
+              <tr>
+                <th scope="row">Pattern &amp; Cut</th>
+                <td>Individual paper pattern drafted from 30+ measurements; archived indefinitely at 14 Clifford St.</td>
+                <td>Calder &amp; Vale soft-shoulder block adapted to your measurements and posture.</td>
+              </tr>
+              <tr>
+                <th scope="row">Canvas &amp; Handwork</th>
+                <td>Full hand-padded horsehair floating canvas, hand-sewn Milanese lapel buttonhole (~70 hrs).</td>
+                <td>Full floating canvas with hand-finished collar, shoulder head, and pick stitching.</td>
+              </tr>
+              <tr>
+                <th scope="row">Fittings &amp; Timeline</th>
+                <td class="t-mono">10–12 Weeks · 3 Live Fittings</td>
+                <td class="t-mono">6–8 Weeks · 1–2 Live Fittings</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 12-Week Fitting Timeline Scrubber (Midnight Barathea Plate) -->
+    <section class="plate-dark" id="timeline">
+      <div class="container">
+        <span class="t-eyebrow">INTERACTIVE 12-WEEK TIMELINE</span>
+        <h2 class="t-h2" style="margin-top:0.5rem; margin-bottom:0.85rem;">From raw chalk to <em>final hand-press.</em></h2>
+        <p class="t-lead">Click any stage below (or use Left/Right arrow keys) to inspect what happens at each fitting.</p>
+
+        <div class="scrubber-wrap">
+          <svg viewBox="0 0 1000 32" width="100%" style="display:block; max-height:32px;" aria-hidden="true">
+            <line x1="20" y1="16" x2="980" y2="16" stroke="#2A3A33" stroke-width="2"/>
+            <line id="bastingProgressLine" x1="20" y1="16" x2="20" y2="16" stroke="#C8A97E" stroke-width="2" stroke-dasharray="6 4"/>
+            <circle id="bastingCursor" cx="20" cy="16" r="6" fill="#C8A97E"/>
+          </svg>
+
+          <div class="scrubber-nodes" role="tablist" aria-label="12-Week Bespoke Fitting Stages">
+            <button type="button" class="scrubber-node is-active" role="tab" aria-selected="true" data-stage="0">
+              <span class="scrubber-node-week">WEEK 01</span>
+              <strong>Measure &amp; Pattern</strong>
+            </button>
+            <button type="button" class="scrubber-node" role="tab" aria-selected="false" data-stage="1">
+              <span class="scrubber-node-week">WEEK 04</span>
+              <strong>First Basted Fitting</strong>
+            </button>
+            <button type="button" class="scrubber-node" role="tab" aria-selected="false" data-stage="2">
+              <span class="scrubber-node-week">WEEK 07</span>
+              <strong>Forward Fitting</strong>
+            </button>
+            <button type="button" class="scrubber-node" role="tab" aria-selected="false" data-stage="3">
+              <span class="scrubber-node-week">WEEK 10</span>
+              <strong>Finisher’s Press</strong>
+            </button>
+            <button type="button" class="scrubber-node" role="tab" aria-selected="false" data-stage="4">
+              <span class="scrubber-node-week">WEEK 12</span>
+              <strong>Final Delivery</strong>
+            </button>
+          </div>
+        </div>
+
+        <div class="split-2" style="margin-top:2.75rem; align-items:center;">
+          <div>
+            <span id="stageLabel" class="t-mono" style="color:var(--brass);">STAGE 01 · WEEK 01</span>
+            <h3 id="stageTitle" class="t-h3" style="margin-top:0.4rem; margin-bottom:0.85rem; color:var(--ink-light);">Measure, Posture Notes &amp; Paper Pattern</h3>
+            <p id="stageDesc" class="measure" style="margin-bottom:1.5rem;">
+              Our Head Cutter takes 30+ measurements and notes shoulder drop, stance, and watch clearance. Your individual cardboard pattern is drafted by hand and chalked onto your chosen cloth.
+            </p>
+            <button type="button" class="btn-brass" data-open-booking>Book Your Week 01 Consultation</button>
+          </div>
+          <div>
+            <div class="media-frame ratio-4-3">
+              <img id="stageImage" src="assets/images/cutting-room-patterns.jpg" alt="Master cutter chalking worsted cloth with client paper patterns hanging in the background" width="1400" height="1050">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- First 60-Minute Fitting Guide -->
+    <section class="band-linen" id="first-fitting">
+      <div class="container split-2" style="align-items:center;">
+        <div>
+          <div class="media-frame ratio-16-10">
+            <img src="assets/images/fitting-room-clifford.jpg" alt="Private fitting room at 14 Clifford Street with oak paneling, olive leather sofa, and triptych mirror" width="1600" height="1000" loading="lazy">
+          </div>
+        </div>
+        <div>
+          <span class="t-eyebrow">FIRST FITTING GUIDE</span>
+          <h2 class="t-h2" style="margin-top:0.5rem; margin-bottom:1rem;">Prepared for comfort, <em>never formality.</em></h2>
+          <p class="measure" style="color:var(--ink-secondary); margin-bottom:1.25rem;">
+            Bring the shoes you intend to wear with the suit if you have them; otherwise, we keep Goodyear-welted fitting pairs in all sizes. Our fitting room at 14 Clifford Street is private, quiet, and strictly one client at a time.
+          </p>
+          <ul style="padding-left:1.15rem; color:var(--ink-secondary); margin-bottom:1.75rem;">
+            <li style="margin-bottom:0.45rem;"><strong>Deposit Policy:</strong> 50% upon cloth cut, 50% at final delivery.</li>
+            <li style="margin-bottom:0.45rem;"><strong>Complimentary Alterations:</strong> Included for 24 months post-delivery.</li>
+            <li><strong>Rush Commissions:</strong> 5-week Express Bespoke available by arrangement (+15%).</li>
+          </ul>
+          <button type="button" class="btn-oxblood" data-open-booking>Schedule Your First 60 Minutes</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <span style="font-family:var(--font-serif); font-size:1.65rem; font-weight:600; letter-spacing:0.14em;">CALDER &amp; VALE</span>
+        <span class="t-mono" style="color:var(--ink-light-muted);">NO. 14 CLIFFORD STREET · MAYFAIR, LONDON W1S 4JY</span>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>The House</h4>
+          <p>14 Clifford Street, Mayfair</p>
+          <p>London W1S 4JY · Bond St / Piccadilly</p>
+          <p style="margin-top:0.5rem;">Mon–Fri 09:00–18:00 · Sat 10:00–16:00 (Appt)</p>
+          <p class="t-mono" style="margin-top:0.5rem;">+44 (0)20 7946 0412</p>
+          <p>appointments@calderandvale.co.uk</p>
+        </div>
+        <div class="footer-col">
+          <h4>Commissions</h4>
+          <a href="commissions.html#comparison">Full Bespoke (From £4,200)</a>
+          <a href="commissions.html#comparison">Made-to-Measure (From £2,100)</a>
+          <a href="commissions.html#timeline">10–12 Week Fitting Process</a>
+          <a href="commissions.html#first-fitting">First 60-Min Consultation</a>
+        </div>
+        <div class="footer-col">
+          <h4>Cloth &amp; Craft</h4>
+          <a href="cloth-house.html">Cloth &amp; Commission Configurator</a>
+          <a href="cloth-house.html#weights">Climate &amp; GSM Weight Guide</a>
+          <a href="atelier.html#archive">Lifetime Pattern Archive</a>
+          <a href="atelier.html#trunk-shows">2026–2027 Trunk Shows</a>
+        </div>
+        <div class="footer-col">
+          <h4>Private Appointments</h4>
+          <p style="margin-bottom:1rem;">Complimentary 60-minute consultations in Mayfair, the City of London, or via video.</p>
+          <button type="button" class="btn-brass" data-open-booking>Book Private Fitting</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CALDER &amp; VALE BESPOKE LTD · LONDON</span>
+        <span class="t-mono">VAT REG: GB 412 8903 17 · 0% EXPORT AVAILABLE</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar">
+    <div>
+      <div class="t-num" style="font-weight:600; font-size:0.82rem;">Bespoke £4,200 · <span style="white-space:nowrap;">MTM £2,100</span></div>
+      <div style="font-size:0.74rem; color:var(--ink-light-muted);">14 Clifford St · 60-min consultation</div>
+    </div>
+    <button type="button" class="btn-brass" style="min-height:44px; padding:0.5rem 0.95rem;" data-open-booking>Book Fitting</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="bookingDrawerTitle">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:1rem; border-bottom:1px solid var(--rule-light); margin-bottom:1.25rem;">
+        <div>
+          <span class="t-eyebrow">PRIVATE CONSULTATION</span>
+          <h2 id="bookingDrawerTitle" class="t-h3" style="margin-top:0.2rem;">Book Your Fitting</h2>
+        </div>
+        <button type="button" data-close-booking style="min-width:44px; min-height:44px; font-size:0.85rem;">Close ✕</button>
+      </div>
+      <div id="drawerSwatchesList" style="margin-bottom:1.25rem;"></div>
+      <form id="bookingForm" novalidate style="display:flex; flex-direction:column; gap:0.95rem;">
+        <div class="field-group">
+          <label for="bookFormat" class="field-label">Consultation Location</label>
+          <select id="bookFormat" class="underline-input">
+            <option value="14 Clifford Street, Mayfair (60 min)">14 Clifford Street, Mayfair (60 min)</option>
+            <option value="City of London Office Visit (60 min)">City of London Office Visit (60 min)</option>
+            <option value="International Trunk Show Fitting">International Trunk Show (NY / Geneva / Tokyo)</option>
+            <option value="Virtual Cloth Consultation (30 min)">Virtual Cloth Consultation (30 min)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="bookDate" class="field-label">Preferred Date</label>
+          <input type="date" id="bookDate" class="underline-input" required aria-describedby="bookDateError">
+          <span id="bookDateError" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field-group">
+          <span class="field-label">Preferred 60-Min Slot</span>
+          <input type="hidden" id="bookSlot" value="11:00">
+          <div class="slot-grid" role="group" aria-label="Time slot">
+            <button type="button" class="slot-btn" data-slot-btn="09:30">09:30</button>
+            <button type="button" class="slot-btn is-selected" data-slot-btn="11:00">11:00</button>
+            <button type="button" class="slot-btn" data-slot-btn="13:30">13:30</button>
+            <button type="button" class="slot-btn" data-slot-btn="15:00">15:00</button>
+            <button type="button" class="slot-btn" data-slot-btn="16:30">16:30</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="bookName" class="field-label">Full Name</label>
+          <input type="text" id="bookName" class="underline-input" placeholder="e.g. Alistair Finch" required aria-describedby="bookNameError">
+          <span id="bookNameError" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field-group">
+          <label for="bookEmail" class="field-label">Email Address</label>
+          <input type="email" id="bookEmail" class="underline-input" placeholder="client@domain.co.uk" required aria-describedby="bookEmailError">
+          <span id="bookEmailError" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field-group">
+          <label for="bookPhone" class="field-label">Telephone (UK or International)</label>
+          <input type="tel" id="bookPhone" class="underline-input" placeholder="+44 7700 900123" required aria-describedby="bookPhoneError">
+          <span id="bookPhoneError" class="field-error" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn-oxblood" style="width:100%; margin-top:0.5rem;">Request Private Fitting →</button>
+      </form>
+      <div id="bookingConfirmBox" style="display:none; padding-top:0.5rem;" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/calder-app.js" defer></script>
+  <script>
+    (function () {
+      const stages = [
+        {
+          label: "STAGE 01 · WEEK 01",
+          title: "Measure, Posture Notes & Paper Pattern",
+          desc: "Our Head Cutter takes 30+ measurements and notes shoulder drop, stance, and watch clearance. Your individual cardboard pattern is drafted by hand and chalked onto your chosen cloth.",
+          img: "assets/images/cutting-room-patterns.jpg",
+          x: 20
+        },
+        {
+          label: "STAGE 02 · WEEK 04",
+          title: "First Basted Fitting (White Cotton Thread)",
+          desc: "The coat is loosely basted together over hand-padded horsehair canvas without sleeves or pockets. We check collar balance, chest drape, and natural shoulder line directly on you.",
+          img: "assets/images/basted-fitting.jpg",
+          x: 260
+        },
+        {
+          label: "STAGE 03 · WEEK 07",
+          title: "Forward Fitting (Sleeves Set & Lapels Shaped)",
+          desc: "Sleeves are pitched to your arm hang, lapel roll is pressed, and pocket angles are pinned. Trousers are checked for break and rise.",
+          img: "assets/images/basted-forward.jpg",
+          x: 500
+        },
+        {
+          label: "STAGE 04 · WEEK 10",
+          title: "Finisher’s Handwork & Milanese Buttonholes",
+          desc: "Silk-twist Milanese lapel buttonholes are stitched by hand, horn buttons are shanked, and the jacket is steam-pressed over wooden bucks.",
+          img: "assets/images/milanese-buttonhole.jpg",
+          x: 740
+        },
+        {
+          label: "STAGE 05 · WEEK 12",
+          title: "Final Delivery & Pattern Archiving",
+          desc: "Final inspection in our Clifford Street triptych mirror. Your cardboard pattern is indexed and archived for life, with 24 months of complimentary minor alterations.",
+          img: "assets/images/silhouette-navy.jpg",
+          x: 980
+        }
+      ];
+
+      let currentIdx = 0;
+      const nodes = document.querySelectorAll("[data-stage]");
+
+      function selectStage(idx) {
+        currentIdx = Math.max(0, Math.min(stages.length - 1, idx));
+        const s = stages[currentIdx];
+        nodes.forEach((n, i) => {
+          n.classList.toggle("is-active", i === currentIdx);
+          n.setAttribute("aria-selected", i === currentIdx ? "true" : "false");
+        });
+        document.getElementById("stageLabel").textContent = s.label;
+        document.getElementById("stageTitle").textContent = s.title;
+        document.getElementById("stageDesc").textContent = s.desc;
+        document.getElementById("stageImage").src = s.img;
+        document.getElementById("bastingProgressLine").setAttribute("x2", s.x);
+        document.getElementById("bastingCursor").setAttribute("cx", s.x);
+      }
+
+      nodes.forEach((btn) => {
+        btn.addEventListener("click", () => selectStage(Number(btn.getAttribute("data-stage"))));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") selectStage(currentIdx + 1);
+          if (e.key === "ArrowLeft") selectStage(currentIdx - 1);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

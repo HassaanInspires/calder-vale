@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloth House &amp; Commission Configurator — CALDER &amp; VALE</title>
+  <meta name="description" content="Explore British and Italian tailoring cloths by weight and climate (220g–460g) and estimate your Full Bespoke or Made-to-Measure commission.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/calder.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="Calder & Vale Home">
+        <span class="brass-pin" aria-hidden="true"></span>
+        <span>CALDER &amp; VALE</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="commissions.html" class="nav-link">Commissions</a>
+        <a href="cloth-house.html" class="nav-link" aria-current="page">Cloth House</a>
+        <a href="atelier.html" class="nav-link">The Atelier</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="saved-btn" data-open-booking data-swatch-count>Saved Cloths (0)</button>
+        <button type="button" class="btn-oxblood" data-open-booking>Book Fitting</button>
+        <button type="button" class="mobile-menu-btn" data-mobile-menu aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div style="display:flex; flex-direction:column; gap:1.25rem;">
+      <a href="index.html" class="t-h2">Home</a>
+      <a href="commissions.html" class="t-h2">Commissions</a>
+      <a href="cloth-house.html" class="t-h2">Cloth House</a>
+      <a href="atelier.html" class="t-h2">The Atelier</a>
+      <button type="button" class="btn-oxblood" data-open-booking style="margin-top:1rem; width:100%;">Book 60-Min Private Fitting</button>
+    </div>
+    <div class="t-mono" style="color:var(--ink-secondary);">14 CLIFFORD STREET · MAYFAIR · LONDON</div>
+  </div>
+
+  <main>
+    <section class="band-chalk" id="weights">
+      <div class="container">
+        <span class="t-eyebrow">HERITAGE CLOTH HOUSE</span>
+        <h1 class="t-display" style="margin-top:0.5rem;">Cloth &amp; <em>Commission Configurator</em></h1>
+        <p class="t-lead" style="margin-top:1rem; margin-bottom:2.75rem;">
+          Select your discipline, garment, and curated British or Italian cloth below. Pin swatches to your Saved Cloths list and carry your exact brief directly into your Clifford Street consultation.
+        </p>
+
+        <div class="config-layout">
+          <!-- Left: Controls & Curated Swatches -->
+          <div>
+            <!-- Step 01 -->
+            <div style="margin-bottom:2.5rem;">
+              <span class="t-eyebrow">01 · TAILORING DISCIPLINE</span>
+              <div class="option-ledger" id="cfgTierGroup" style="margin-top:0.5rem;">
+                <button type="button" class="option-row is-selected" data-tier="Full Bespoke" data-base="4200" data-weeks="10–12 Weeks · 3 Fittings">
+                  <span>
+                    <span class="option-title" style="display:block;">Full Bespoke — Individual Paper Pattern</span>
+                    <span style="font-size:0.84rem; color:var(--ink-secondary);">Hand-padded horsehair canvas · Pattern archived for life</span>
+                  </span>
+                  <span class="t-mono">From £4,200</span>
+                </button>
+                <button type="button" class="option-row" data-tier="Made-to-Measure" data-base="2100" data-weeks="6–8 Weeks · 1–2 Fittings">
+                  <span>
+                    <span class="option-title" style="display:block;">Made-to-Measure — House Block</span>
+                    <span style="font-size:0.84rem; color:var(--ink-secondary);">Soft Savile shoulder block tailored to your posture</span>
+                  </span>
+                  <span class="t-mono">From £2,100</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div style="margin-bottom:2.5rem;">
+              <span class="t-eyebrow">02 · GARMENT &amp; SILHOUETTE</span>
+              <div class="option-ledger" id="cfgGarmentGroup" style="margin-top:0.5rem;">
+                <button type="button" class="option-row is-selected" data-garment="Two-Piece Suit" data-delta="0">
+                  <span class="option-title">Two-Piece Suit (Single-Breasted Notch or Peak)</span>
+                  <span class="t-mono">Included</span>
+                </button>
+                <button type="button" class="option-row" data-garment="Three-Piece Suit" data-delta="750">
+                  <span class="option-title">Three-Piece Suit (With Lapelled Waistcoat)</span>
+                  <span class="t-mono">+£750</span>
+                </button>
+                <button type="button" class="option-row" data-garment="Single-Breasted Overcoat" data-delta="600">
+                  <span class="option-title">Full-Length Raglan or Chesterfield Overcoat</span>
+                  <span class="t-mono">+£600</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 03: Climate Filter + Curated Swatches -->
+            <div>
+              <span class="t-eyebrow">03 · SELECT HERITAGE CLOTH BY CLIMATE</span>
+              <div class="filter-pills" role="group" aria-label="Filter cloths by climate" style="margin-top:0.75rem;">
+                <button type="button" class="filter-pill is-active" data-climate-filter="all">All Cloths (6)</button>
+                <button type="button" class="filter-pill" data-climate-filter="tropical">Summer &amp; Travel (220–260g)</button>
+                <button type="button" class="filter-pill" data-climate-filter="yearround">Year-Round (280–320g)</button>
+                <button type="button" class="filter-pill" data-climate-filter="winter">Winter &amp; Country (360–460g)</button>
+              </div>
+
+              <div class="swatch-grid" id="swatchGrid">
+                <div class="swatch-item is-selected" data-climate="yearround" data-swatch-card="h-lesser-navy" data-delta="0">
+                  <div class="swatch-chip" style="background:linear-gradient(135deg, #172231 0%, #1F2F44 100%);"></div>
+                  <span class="t-mono" style="color:var(--oxblood);">310G / 11OZ · INCLUDED</span>
+                  <strong>Midnight Barathea Worsted</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-secondary);">H. Lesser &amp; Sons · Sharp crease recovery</span>
+                  <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.35rem;">
+                    <button type="button" class="btn-text-link" style="min-height:44px; font-size:0.8rem;" data-select-cloth="Midnight Barathea Worsted (H. Lesser, 310g)">Select</button>
+                    <button type="button" class="saved-btn" style="min-height:44px; font-size:0.78rem;" data-swatch-toggle data-swatch-id="cv-lesser-navy" data-swatch-name="Midnight Barathea Worsted" data-swatch-mill="H. Lesser & Sons" data-swatch-weight="310g" aria-pressed="false">Save Swatch</button>
+                  </div>
+                </div>
+
+                <div class="swatch-item" data-climate="winter" data-swatch-card="fox-chalk" data-delta="350">
+                  <div class="swatch-chip" style="background:repeating-linear-gradient(90deg, #272A2E 0 18px, #4C5056 18px 20px);"></div>
+                  <span class="t-mono" style="color:var(--oxblood);">380G / 13OZ · +£350</span>
+                  <strong>Charcoal Chalk-Stripe Flannel</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-secondary);">Fox Brothers, Somerset · Rich wool drape</span>
+                  <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.35rem;">
+                    <button type="button" class="btn-text-link" style="min-height:44px; font-size:0.8rem;" data-select-cloth="Charcoal Chalk-Stripe Flannel (Fox Brothers, 380g)">Select</button>
+                    <button type="button" class="saved-btn" style="min-height:44px; font-size:0.78rem;" data-swatch-toggle data-swatch-id="cv-fox-chalk" data-swatch-name="Charcoal Chalk-Stripe Flannel" data-swatch-mill="Fox Brothers" data-swatch-weight="380g" aria-pressed="false">Save Swatch</button>
+                  </div>
+                </div>
+
+                <div class="swatch-item" data-climate="tropical" data-swatch-card="dugdale-fresco" data-delta="0">
+                  <div class="swatch-chip" style="background:linear-gradient(135deg, #2C3846 0%, #3E4D5E 100%);"></div>
+                  <span class="t-mono" style="color:var(--oxblood);">250G / 8.5OZ · INCLUDED</span>
+                  <strong>High-Twist Travel Worsted</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-secondary);">Dugdale Bros, Huddersfield · Breathable</span>
+                  <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.35rem;">
+                    <button type="button" class="btn-text-link" style="min-height:44px; font-size:0.8rem;" data-select-cloth="High-Twist Travel Worsted (Dugdale Bros, 250g)">Select</button>
+                    <button type="button" class="saved-btn" style="min-height:44px; font-size:0.78rem;" data-swatch-toggle data-swatch-id="cv-dugdale-fresco" data-swatch-name="High-Twist Travel Worsted" data-swatch-mill="Dugdale Bros" data-swatch-weight="250g" aria-pressed="false">Save Swatch</button>
+                  </div>
+                </div>
+
+                <div class="swatch-item" data-climate="winter" data-swatch-card="magee-donegal" data-delta="280">
+                  <div class="swatch-chip" style="background:linear-gradient(135deg, #4B3D31 0%, #645243 100%);"></div>
+                  <span class="t-mono" style="color:var(--oxblood);">430G / 15OZ · +£280</span>
+                  <strong>Peat Flecked Donegal Tweed</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-secondary);">Magee 1866 · Hand-woven country texture</span>
+                  <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.35rem;">
+                    <button type="button" class="btn-text-link" style="min-height:44px; font-size:0.8rem;" data-select-cloth="Peat Flecked Donegal Tweed (Magee, 430g)">Select</button>
+                    <button type="button" class="saved-btn" style="min-height:44px; font-size:0.78rem;" data-swatch-toggle data-swatch-id="cv-magee-donegal" data-swatch-name="Peat Flecked Donegal Tweed" data-swatch-mill="Magee 1866" data-swatch-weight="430g" aria-pressed="false">Save Swatch</button>
+                  </div>
+                </div>
+
+                <div class="swatch-item" data-climate="tropical" data-swatch-card="spence-linen" data-delta="180">
+                  <div class="swatch-chip" style="background:linear-gradient(135deg, #C7B9A3 0%, #D9CEBC 100%);"></div>
+                  <span class="t-mono" style="color:var(--oxblood);">260G / 9OZ · +£180</span>
+                  <strong>Oatmeal Irish Herringbone Linen</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-secondary);">Spence Bryson · Cool summer structure</span>
+                  <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.35rem;">
+                    <button type="button" class="btn-text-link" style="min-height:44px; font-size:0.8rem;" data-select-cloth="Oatmeal Irish Linen (Spence Bryson, 260g)">Select</button>
+                    <button type="button" class="saved-btn" style="min-height:44px; font-size:0.78rem;" data-swatch-toggle data-swatch-id="cv-spence-linen" data-swatch-name="Oatmeal Irish Herringbone Linen" data-swatch-mill="Spence Bryson" data-swatch-weight="260g" aria-pressed="false">Save Swatch</button>
+                  </div>
+                </div>
+
+                <div class="swatch-item" data-climate="yearround" data-swatch-card="loro-cashmere" data-delta="950">
+                  <div class="swatch-chip" style="background:linear-gradient(135deg, #2A2B2E 0%, #3E4045 100%);"></div>
+                  <span class="t-mono" style="color:var(--oxblood);">290G / 10OZ · +£950</span>
+                  <strong>Charcoal Super 150s &amp; Cashmere</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-secondary);">Loro Piana · 92% Wool, 8% Cashmere</span>
+                  <div style="display:flex; gap:0.75rem; align-items:center; margin-top:0.35rem;">
+                    <button type="button" class="btn-text-link" style="min-height:44px; font-size:0.8rem;" data-select-cloth="Charcoal Super 150s & Cashmere (Loro Piana, 290g)">Select</button>
+                    <button type="button" class="saved-btn" style="min-height:44px; font-size:0.78rem;" data-swatch-toggle data-swatch-id="cv-loro-cashmere" data-swatch-name="Charcoal Super 150s & Cashmere" data-swatch-mill="Loro Piana" data-swatch-weight="290g" aria-pressed="false">Save Swatch</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sticky Commission Brief Summary -->
+          <aside class="config-sticky" aria-label="Commission Summary">
+            <span class="t-eyebrow">YOUR COMMISSION BRIEF</span>
+            <h2 class="t-h3" style="margin-top:0.4rem; margin-bottom:1.25rem;" id="sumTitle">Full Bespoke · Two-Piece Suit</h2>
+
+            <div class="media-frame ratio-4-3" style="margin-bottom:1.25rem;">
+              <img src="assets/images/cloth-swatches.jpg" alt="Heritage British cloth swatches and genuine horn buttons" width="1400" height="1050">
+            </div>
+
+            <table class="ledger-table" style="margin-bottom:1.25rem;">
+              <tbody>
+                <tr><th scope="row">Selected Cloth</th><td id="sumCloth">Midnight Barathea Worsted (H. Lesser, 310g)</td></tr>
+                <tr><th scope="row">Timeline</th><td id="sumWeeks" class="t-mono">10–12 Weeks · 3 Fittings</td></tr>
+                <tr><th scope="row">Estimated Total</th><td id="sumTotal" class="t-num" style="font-size:1.35rem; font-weight:600; color:var(--oxblood);">£4,200</td></tr>
+              </tbody>
+            </table>
+
+            <p style="font-size:0.84rem; color:var(--ink-secondary); margin-bottom:1.25rem;">
+              Includes UK VAT (20% deducted on overseas export) and 24 months of complimentary minor alterations. Zero deposit required to consult.
+            </p>
+
+            <button type="button" id="carryToBookingBtn" class="btn-oxblood" style="width:100%;">
+              Book Fitting with This Brief →
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <span style="font-family:var(--font-serif); font-size:1.65rem; font-weight:600; letter-spacing:0.14em;">CALDER &amp; VALE</span>
+        <span class="t-mono" style="color:var(--ink-light-muted);">NO. 14 CLIFFORD STREET · MAYFAIR, LONDON W1S 4JY</span>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>The House</h4>
+          <p>14 Clifford Street, Mayfair</p>
+          <p>London W1S 4JY · Bond St / Piccadilly</p>
+          <p style="margin-top:0.5rem;">Mon–Fri 09:00–18:00 · Sat 10:00–16:00 (Appt)</p>
+          <p class="t-mono" style="margin-top:0.5rem;">+44 (0)20 7946 0412</p>
+          <p>appointments@calderandvale.co.uk</p>
+        </div>
+        <div class="footer-col">
+          <h4>Commissions</h4>
+          <a href="commissions.html#comparison">Full Bespoke (From £4,200)</a>
+          <a href="commissions.html#comparison">Made-to-Measure (From £2,100)</a>
+          <a href="commissions.html#timeline">10–12 Week Fitting Process</a>
+          <a href="commissions.html#first-fitting">First 60-Min Consultation</a>
+        </div>
+        <div class="footer-col">
+          <h4>Cloth &amp; Craft</h4>
+          <a href="cloth-house.html">Cloth &amp; Commission Configurator</a>
+          <a href="cloth-house.html#weights">Climate &amp; GSM Weight Guide</a>
+          <a href="atelier.html#archive">Lifetime Pattern Archive</a>
+          <a href="atelier.html#trunk-shows">2026–2027 Trunk Shows</a>
+        </div>
+        <div class="footer-col">
+          <h4>Private Appointments</h4>
+          <p style="margin-bottom:1rem;">Complimentary 60-minute consultations in Mayfair, the City of London, or via video.</p>
+          <button type="button" class="btn-brass" data-open-booking>Book Private Fitting</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CALDER &amp; VALE BESPOKE LTD · LONDON</span>
+        <span class="t-mono">VAT REG: GB 412 8903 17 · 0% EXPORT AVAILABLE</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar">
+    <div>
+      <div id="mobCfgPrice" class="t-num" style="font-weight:600; font-size:0.86rem;">Est. £4,200</div>
+      <div style="font-size:0.74rem; color:var(--ink-light-muted);">14 Clifford St · 60-min consultation</div>
+    </div>
+    <button type="button" class="btn-brass" style="min-height:44px; padding:0.5rem 0.95rem;" data-open-booking>Book Fitting</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="bookingDrawerTitle">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:1rem; border-bottom:1px solid var(--rule-light); margin-bottom:1.25rem;">
+        <div>
+          <span class="t-eyebrow">PRIVATE CONSULTATION</span>
+          <h2 id="bookingDrawerTitle" class="t-h3" style="margin-top:0.2rem;">Book Your Fitting</h2>
+        </div>
+        <button type="button" data-close-booking style="min-width:44px; min-height:44px; font-size:0.85rem;">Close ✕</button>
+      </div>
+      <div id="drawerSwatchesList" style="margin-bottom:1.25rem;"></div>
+      <form id="bookingForm" novalidate style="display:flex; flex-direction:column; gap:0.95rem;">
+        <div class="field-group">
+          <label for="bookFormat" class="field-label">Consultation Location</label>
+          <select id="bookFormat" class="underline-input">
+            <option value="14 Clifford Street, Mayfair (60 min)">14 Clifford Street, Mayfair (60 min)</option>
+            <option value="City of London Office Visit (60 min)">City of London Office Visit (60 min)</option>
+            <option value="International Trunk Show Fitting">International Trunk Show (NY / Geneva / Tokyo)</option>
+            <option value="Virtual Cloth Consultation (30 min)">Virtual Cloth Consultation (30 min)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="bookDate" class="field-label">Preferred Date</label>
+          <input type="date" id="bookDate" class="underline-input" required aria-describedby="bookDateError">
+          <span id="bookDateError" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field-group">
+          <span class="field-label">Preferred 60-Min Slot</span>
+          <input type="hidden" id="bookSlot" value="11:00">
+          <div class="slot-grid" role="group" aria-label="Time slot">
+            <button type="button" class="slot-btn" data-slot-btn="09:30">09:30</button>
+            <button type="button" class="slot-btn is-selected" data-slot-btn="11:00">11:00</button>
+            <button type="button" class="slot-btn" data-slot-btn="13:30">13:30</button>
+            <button type="button" class="slot-btn" data-slot-btn="15:00">15:00</button>
+            <button type="button" class="slot-btn" data-slot-btn="16:30">16:30</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="bookName" class="field-label">Full Name</label>
+          <input type="text" id="bookName" class="underline-input" placeholder="e.g. Alistair Finch" required aria-describedby="bookNameError">
+          <span id="bookNameError" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field-group">
+          <label for="bookEmail" class="field-label">Email Address</label>
+          <input type="email" id="bookEmail" class="underline-input" placeholder="client@domain.co.uk" required aria-describedby="bookEmailError">
+          <span id="bookEmailError" class="field-error" aria-live="polite"></span>
+        </div>
+        <div class="field-group">
+          <label for="bookPhone" class="field-label">Telephone (UK or International)</label>
+          <input type="tel" id="bookPhone" class="underline-input" placeholder="+44 7700 900123" required aria-describedby="bookPhoneError">
+          <span id="bookPhoneError" class="field-error" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn-oxblood" style="width:100%; margin-top:0.5rem;">Request Private Fitting →</button>
+      </form>
+      <div id="bookingConfirmBox" style="display:none; padding-top:0.5rem;" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/calder-app.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let state = {
+        tier: "Full Bespoke",
+        base: 4200,
+        weeks: "10–12 Weeks · 3 Fittings",
+        garment: "Two-Piece Suit",
+        garmentDelta: 0,
+        clothName: "Midnight Barathea Worsted (H. Lesser, 310g)",
+        clothDelta: 0
+      };
+
+      function syncSummary() {
+        const total = state.base + state.garmentDelta + state.clothDelta;
+        document.getElementById("sumTitle").textContent = `${state.tier} · ${state.garment}`;
+        document.getElementById("sumCloth").textContent = state.clothName;
+        document.getElementById("sumWeeks").textContent = state.weeks;
+        document.getElementById("sumTotal").textContent = `£${total.toLocaleString("en-GB")}`;
+        document.getElementById("mobCfgPrice").textContent = `Est. £${total.toLocaleString("en-GB")}`;
+        window.CalderStore?.setBrief({
+          tier: state.tier,
+          garment: state.garment,
+          cut: state.clothName,
+          estTotal: total,
+          leadTime: state.weeks
+        });
+      }
+
+      document.querySelectorAll("#cfgTierGroup .option-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#cfgTierGroup .option-row").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          state.tier = btn.getAttribute("data-tier");
+          state.base = Number(btn.getAttribute("data-base"));
+          state.weeks = btn.getAttribute("data-weeks");
+          syncSummary();
+        });
+      });
+
+      document.querySelectorAll("#cfgGarmentGroup .option-row").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#cfgGarmentGroup .option-row").forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          state.garment = btn.getAttribute("data-garment");
+          state.garmentDelta = Number(btn.getAttribute("data-delta"));
+          syncSummary();
+        });
+      });
+
+      document.querySelectorAll("[data-climate-filter]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll("[data-climate-filter]").forEach((p) => p.classList.remove("is-active"));
+          pill.classList.add("is-active");
+          const filter = pill.getAttribute("data-climate-filter");
+          document.querySelectorAll("[data-swatch-card]").forEach((card) => {
+            card.style.display = filter === "all" || card.getAttribute("data-climate") === filter ? "flex" : "none";
+          });
+        });
+      });
+
+      document.querySelectorAll("[data-select-cloth]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest("[data-swatch-card]");
+          document.querySelectorAll("[data-swatch-card]").forEach((c) => c.classList.remove("is-selected"));
+          card.classList.add("is-selected");
+          state.clothName = btn.getAttribute("data-select-cloth");
+          state.clothDelta = Number(card.getAttribute("data-delta"));
+          syncSummary();
+        });
+      });
+
+      document.getElementById("carryToBookingBtn").addEventListener("click", (e) => {
+        syncSummary();
+        window.openCalderBooking?.(e.currentTarget);
+      });
+
+      syncSummary();
+    });
+  </script>
+</body>
+</html>
